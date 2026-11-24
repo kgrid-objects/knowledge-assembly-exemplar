@@ -1,0 +1,28 @@
+{
+  "name": "kad-1-ko-1",
+  "version": "1.0.0",
+  "description": "KAD-1-KO-1: compute discounted merchandise price using exact decimal arithmetic.",
+  "main": "index.js",
+  "type": "commonjs",
+  "files": [
+    "index.js",
+    "README.md",
+    "SPECIFICATION.md",
+    "SERVICE-SPECIFICATION.md",
+    "metadata.json",
+    "test/"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "knowledgeObject": {
+    "identifier": "KAD-1-KO-1",
+    "specificationVersion": "1.0"
+  },
+  "dependencies": {
+    "big.js": "^7.0.1"
+  }
+}
