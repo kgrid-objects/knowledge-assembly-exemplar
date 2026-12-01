@@ -1,6 +1,6 @@
 # Computational Knowledge Specification: Discounted Merchandise Price
 
-**Identifier:** KAD-1-KO-1
+**Identifier:** KAE-1-KO-1
 
 **Version:** 1.0
 

@@ -1,6 +1,6 @@
 # Discounted Merchandise Price
 
-**Identifier:** KAD-1-KO-1  
+**Identifier:** KAE-1-KO-1  
 **Specification version:** 1.0  
 **Package version:** 1.0.0
 
@@ -46,7 +46,7 @@ npm test
 ## Usage
 
 ```javascript
-const { calculateDiscountedMerchandisePrice } = require('kad-1-ko-1');
+const { calculateDiscountedMerchandisePrice } = require('kae-1-ko-1');
 
 const result = calculateDiscountedMerchandisePrice({
   q: 4,

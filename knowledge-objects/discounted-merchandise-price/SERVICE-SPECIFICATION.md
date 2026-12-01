@@ -1,8 +1,8 @@
 # Service Specification: Discounted Merchandise Price
 
-**Knowledge object:** KAD-1-KO-1  
+**Knowledge object:** KAE-1-KO-1  
 **Specification version:** 1.0  
-**Package:** `kad-1-ko-1`  
+**Package:** `kae-1-ko-1`  
 **Package version:** 1.0.0
 
 ## 1. Service Interface
@@ -21,7 +21,7 @@ npm install "C:\dev\knowledge-assembly-exemplar\knowledge-objects\discounted-mer
 ```
 
 Replace the path with the package's location on your machine. npm records a
-local `file:` dependency named `kad-1-ko-1` in the application's `package.json`.
+local `file:` dependency named `kae-1-ko-1` in the application's `package.json`.
 Keep that local package available when installing or running the application.
 Install the knowledge object's own dependencies from its folder:
 
@@ -35,7 +35,7 @@ knowledge object folder, then install the resulting archive from the consuming
 application:
 
 ```powershell
-npm install "C:\path\to\kad-1-ko-1-1.0.0.tgz"
+npm install "C:\path\to\kae-1-ko-1-1.0.0.tgz"
 ```
 
 The archive installation installs the package's runtime dependencies as well.
@@ -48,7 +48,7 @@ These instructions do not require the package to be published to an npm registry
 Use this in a `.cjs` file, or a `.js` file in a CommonJS application:
 
 ```javascript
-const { calculateDiscountedMerchandisePrice } = require('kad-1-ko-1');
+const { calculateDiscountedMerchandisePrice } = require('kae-1-ko-1');
 
 const result = calculateDiscountedMerchandisePrice({
   q: 4,
@@ -66,7 +66,7 @@ Use this in a `.mjs` file, or a `.js` file in an application with
 `"type": "module"`:
 
 ```javascript
-import discountedMerchandisePrice from 'kad-1-ko-1';
+import discountedMerchandisePrice from 'kae-1-ko-1';
 
 const { calculateDiscountedMerchandisePrice } = discountedMerchandisePrice;
 
