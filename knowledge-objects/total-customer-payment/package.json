@@ -1,0 +1,30 @@
+{
+  "name": "kae-1-ko-4",
+  "version": "1.0.0",
+  "description": "KAE-1-KO-4: compute total customer payment using exact decimal arithmetic.",
+  "main": "index.js",
+  "type": "commonjs",
+  "files": [
+    "index.js",
+    "README.md",
+    "SPECIFICATION.md",
+    "SERVICE-SPECIFICATION.md",
+    "ko-metadata.json",
+    "codemeta.json",
+    "domain-metadata.json",
+    "test/"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "knowledgeObject": {
+    "identifier": "KAE-1-KO-4",
+    "specificationVersion": "1.0"
+  },
+  "dependencies": {
+    "big.js": "^7.0.1"
+  }
+}

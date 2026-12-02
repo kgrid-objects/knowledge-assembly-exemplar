@@ -1,0 +1,104 @@
+{
+  "@context": [
+    "https://kgrid.org/koio/2.1/context.jsonld",
+    {
+      "pav": "http://purl.org/pav/",
+      "codemeta": "https://w3id.org/codemeta/terms/"
+    }
+  ],
+  "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/shipping-charge-to-customer",
+  "@type": "koio:KnowledgeObject",
+  "koio:KOIOVersion": "2.1",
+  "schema:identifier": "KAE-1-KO-2",
+  "schema:name": "Shipping Charge to Customer KO",
+  "schema:description": "Computes the shipping charge based on merchandise price and a free-shipping threshold.",
+  "schema:version": "1.0.0",
+  "pav:version": "1.0.0",
+  "koio:hasKnowledge": {
+    "@id": "Shipping_Charge",
+    "@type": "koio:Knowledge",
+    "schema:name": "Shipping charge calculation",
+    "schema:description": "H = 0 if M >= h; otherwise H = s. M is merchandise price, h is the free-shipping threshold, and s is shipping cost incurred even when H is zero. All are required nonnegative currency values. Decimal comparisons are exact.",
+    "schema:version": "1.0",
+    "implementedBy": {
+      "@id": "index.js",
+      "@type": [
+        "Implementation",
+        "Function",
+        "JavaScript"
+      ]
+    },
+    "koio:hasDocumentation": {
+      "@id": "SPECIFICATION.md",
+      "@type": [
+        "InformationArtifact",
+        "schema:TechArticle"
+      ],
+      "schema:name": "Computational Knowledge Specification: Shipping Charge to Customer"
+    }
+  },
+  "koio:hasService": {
+    "@id": "Library_Service",
+    "@type": "koio:Service",
+    "schema:name": "calculateShippingCharge",
+    "schema:description": "Synchronous function accepting M, h, and s and returning H as a decimal string.",
+    "implementedBy": {
+      "@id": "index.js",
+      "@type": [
+        "Implementation",
+        "JavaScript"
+      ]
+    },
+    "koio:hasDocumentation": {
+      "@id": "SERVICE-SPECIFICATION.md",
+      "@type": [
+        "InformationArtifact",
+        "schema:TechArticle"
+      ],
+      "schema:name": "Service Specification: Shipping Charge to Customer"
+    }
+  },
+  "koio:hasTest": {
+    "@id": "Shipping_Charge_tests",
+    "@type": "koio:Test",
+    "schema:name": "Shipping charge tests",
+    "implementedBy": {
+      "@id": "test/index.test.js",
+      "@type": [
+        "Implementation",
+        "JavaScript"
+      ]
+    }
+  },
+  "koio:hasDocumentation": [
+    {
+      "@id": "README.md",
+      "@type": [
+        "koio:InformationArtifact",
+        "codemeta:documentation"
+      ],
+      "schema:name": "Shipping Charge to Customer package documentation",
+      "schema:encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "domain-metadata.json",
+      "@type": "koio:InformationArtifact",
+      "schema:name": "Domain Metadata",
+      "schema:encodingFormat": "application/ld+json",
+      "schema:additionalType": "metadata",
+      "schema:about": {
+        "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/shipping-charge-to-customer"
+      }
+    },
+    {
+      "@id": "codemeta.json",
+      "@type": "koio:InformationArtifact",
+      "schema:name": "Codemeta Metadata",
+      "schema:encodingFormat": "application/ld+json",
+      "schema:additionalType": "metadata",
+      "schema:about": {
+        "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/shipping-charge-to-customer"
+      }
+    }
+  ]
+}

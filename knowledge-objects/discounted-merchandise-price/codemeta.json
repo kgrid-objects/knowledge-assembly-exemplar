@@ -48,7 +48,7 @@
     ],
     "name": "Discounted Merchandise Price KO",
     "programmingLanguage": "JavaScript",
-    "runtimePlatform": "Node JS",
+    "runtimePlatform": "Node.js",
     "version": "1.0.0",
     "developmentStatus": "wip"
 }

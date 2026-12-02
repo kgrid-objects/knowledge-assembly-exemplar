@@ -1,0 +1,104 @@
+{
+  "@context": [
+    "https://kgrid.org/koio/2.1/context.jsonld",
+    {
+      "pav": "http://purl.org/pav/",
+      "codemeta": "https://w3id.org/codemeta/terms/"
+    }
+  ],
+  "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/retailer-profit",
+  "@type": "koio:KnowledgeObject",
+  "koio:KOIOVersion": "2.1",
+  "schema:identifier": "KAE-1-KO-5",
+  "schema:name": "Retailer Profit KO",
+  "schema:description": "Computes retailer profit before overhead.",
+  "schema:version": "1.0.0",
+  "pav:version": "1.0.0",
+  "koio:hasKnowledge": {
+    "@id": "Retailer_Profit",
+    "@type": "koio:Knowledge",
+    "schema:name": "Retailer profit calculation",
+    "schema:description": "R = P - T - q * c - s - r * P. All inputs are required and nonnegative; q is an integer. Arithmetic is exact and does not round. R can be negative.",
+    "schema:version": "1.0",
+    "implementedBy": {
+      "@id": "index.js",
+      "@type": [
+        "Implementation",
+        "Function",
+        "JavaScript"
+      ]
+    },
+    "koio:hasDocumentation": {
+      "@id": "SPECIFICATION.md",
+      "@type": [
+        "InformationArtifact",
+        "schema:TechArticle"
+      ],
+      "schema:name": "Computational Knowledge Specification: Retailer Profit"
+    }
+  },
+  "koio:hasService": {
+    "@id": "Library_Service",
+    "@type": "koio:Service",
+    "schema:name": "calculateRetailerProfit",
+    "schema:description": "Synchronous function accepting P, T, q, c, s, and r and returning R as an exact decimal string.",
+    "implementedBy": {
+      "@id": "index.js",
+      "@type": [
+        "Implementation",
+        "JavaScript"
+      ]
+    },
+    "koio:hasDocumentation": {
+      "@id": "SERVICE-SPECIFICATION.md",
+      "@type": [
+        "InformationArtifact",
+        "schema:TechArticle"
+      ],
+      "schema:name": "Service Specification: Retailer Profit"
+    }
+  },
+  "koio:hasTest": {
+    "@id": "Retailer_Profit_tests",
+    "@type": "koio:Test",
+    "schema:name": "Retailer profit tests",
+    "implementedBy": {
+      "@id": "test/index.test.js",
+      "@type": [
+        "Implementation",
+        "JavaScript"
+      ]
+    }
+  },
+  "koio:hasDocumentation": [
+    {
+      "@id": "README.md",
+      "@type": [
+        "koio:InformationArtifact",
+        "codemeta:documentation"
+      ],
+      "schema:name": "Retailer Profit package documentation",
+      "schema:encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "domain-metadata.json",
+      "@type": "koio:InformationArtifact",
+      "schema:name": "Domain Metadata",
+      "schema:encodingFormat": "application/ld+json",
+      "schema:additionalType": "metadata",
+      "schema:about": {
+        "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/retailer-profit"
+      }
+    },
+    {
+      "@id": "codemeta.json",
+      "@type": "koio:InformationArtifact",
+      "schema:name": "Codemeta Metadata",
+      "schema:encodingFormat": "application/ld+json",
+      "schema:additionalType": "metadata",
+      "schema:about": {
+        "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/retailer-profit"
+      }
+    }
+  ]
+}
