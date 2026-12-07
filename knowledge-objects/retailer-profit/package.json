@@ -1,18 +1,26 @@
 {
   "name": "kae-1-ko-5",
   "version": "1.0.0",
-  "description": "KAE-1-KO-5: compute retailer profit before overhead using exact decimal arithmetic.",
+  "description": "KAE-1-KO-5: assemble four knowledge objects to compute retailer profit before overhead.",
   "main": "index.js",
   "type": "commonjs",
   "files": [
     "index.js",
     "README.md",
     "SPECIFICATION.md",
-    "SERVICE-SPECIFICATION.md",
+    "LIBRARY_SERVICE_SPECIFICATION.md",
+    "WEB_APP_SERVICE_SPECIFICATION.md",
     "ko-metadata.json",
     "codemeta.json",
     "domain-metadata.json",
-    "test/"
+    "test/",
+    "web-app/index.html",
+    "web-app/src/",
+    "web-app/checks/",
+    "web-app/vite.config.js",
+    "web-app/package.json",
+    "web-app/package-lock.json",
+    "web-app/README.md"
   ],
   "scripts": {
     "test": "node --test"
@@ -25,6 +33,16 @@
     "specificationVersion": "1.0"
   },
   "dependencies": {
-    "big.js": "^7.0.1"
-  }
+    "big.js": "^7.0.1",
+    "kae-1-ko-1": "file:../discounted-merchandise-price",
+    "kae-1-ko-2": "file:../shipping-charge-to-customer",
+    "kae-1-ko-3": "file:../sales-tax",
+    "kae-1-ko-4": "file:../total-customer-payment"
+  },
+  "bundledDependencies": [
+    "kae-1-ko-1",
+    "kae-1-ko-2",
+    "kae-1-ko-3",
+    "kae-1-ko-4"
+  ]
 }

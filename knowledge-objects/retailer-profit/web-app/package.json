@@ -1,0 +1,25 @@
+{
+  "name": "kae-1-ko-5-web-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser service for the retailer profit knowledge assembly.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:standalone": "vite build --mode standalone",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test checks/form.spec.js checks/build.spec.js"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "kae-1-ko-5": "file:.."
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

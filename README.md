@@ -17,5 +17,5 @@ A collection of knowledge objects, each maintained in its own folder.
   (KAE-1-KO-4, specification version 1.0): a Node.js package computing
   the total of merchandise price, shipping, and sales tax.
 - [Retailer Profit](knowledge-objects/retailer-profit/README.md)
-  (KAE-1-KO-5, specification version 1.0): a Node.js package computing
-  retailer profit before overhead.
+  (KAE-1-KO-5, specification version 1.0): a Node.js knowledge assembly using
+  the four other KOs to compute retailer profit before overhead.

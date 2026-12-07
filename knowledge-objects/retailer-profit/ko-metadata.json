@@ -7,57 +7,144 @@
     }
   ],
   "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/retailer-profit",
-  "@type": "koio:KnowledgeObject",
+  "@type": "koio:KnowledgeAssembly",
   "koio:KOIOVersion": "2.1",
   "schema:identifier": "KAE-1-KO-5",
-  "schema:name": "Retailer Profit KO",
-  "schema:description": "Computes retailer profit before overhead.",
+  "schema:name": "Retailer Profit Assembly",
+  "schema:description": "Assembles four dependency knowledge objects to compute retailer profit before overhead from external lowercase inputs.",
   "schema:version": "1.0.0",
   "pav:version": "1.0.0",
-  "koio:hasKnowledge": {
-    "@id": "Retailer_Profit",
-    "@type": "koio:Knowledge",
-    "schema:name": "Retailer profit calculation",
-    "schema:description": "R = P - T - q * c - s - r * P. All inputs are required and nonnegative; q is an integer. Arithmetic is exact and does not round. R can be negative.",
-    "schema:version": "1.0",
-    "implementedBy": {
-      "@id": "index.js",
-      "@type": [
-        "Implementation",
-        "Function",
-        "JavaScript"
+  "koio:hasKnowledge": [
+    {
+      "@id": "Retailer_Profit_Knowledge_Set",
+      "@type": "koio:KnowledgeSet",
+      "schema:name": "Retailer profit dependency knowledge set",
+      "schema:description": "The four knowledge objects used to compute discounted merchandise price M, shipping charge H, sales tax T, and total customer payment P.",
+      "koio:hasKnowledgeObject": [
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/discounted-merchandise-price"
+        },
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/shipping-charge-to-customer"
+        },
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/sales-tax"
+        },
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/knowledge-objects/total-customer-payment"
+        }
       ]
     },
-    "koio:hasDocumentation": {
-      "@id": "SPECIFICATION.md",
-      "@type": [
-        "InformationArtifact",
-        "schema:TechArticle"
-      ],
-      "schema:name": "Computational Knowledge Specification: Retailer Profit"
+    {
+      "@id": "Retailer_Profit",
+      "@type": "koio:Knowledge",
+      "schema:name": "Retailer profit calculation",
+      "schema:description": "R = P - T - q * c - s - r * P. The assembly implements this formula using P and T computed by the dependency knowledge objects. Arithmetic is exact without rounding. R can be negative.",
+      "schema:version": "1.0",
+      "implementedBy": {
+        "@id": "index.js",
+        "@type": [
+          "Implementation",
+          "Function",
+          "JavaScript"
+        ]
+      },
+      "koio:hasDocumentation": {
+        "@id": "SPECIFICATION.md",
+        "@type": [
+          "InformationArtifact",
+          "schema:TechArticle"
+        ],
+        "schema:name": "Computational Knowledge Specification: Retailer Profit Assembly"
+      }
     }
-  },
-  "koio:hasService": {
-    "@id": "Library_Service",
-    "@type": "koio:Service",
-    "schema:name": "calculateRetailerProfit",
-    "schema:description": "Synchronous function accepting P, T, q, c, s, and r and returning R as an exact decimal string.",
-    "implementedBy": {
-      "@id": "index.js",
-      "@type": [
-        "Implementation",
-        "JavaScript"
-      ]
+  ],
+  "koio:hasService": [
+    {
+      "@id": "Library_Service",
+      "@type": "koio:Service",
+      "schema:name": "calculateRetailerProfit",
+      "schema:description": "Synchronous assembly accepting q, p, d, h, s, t, c, and r, invoking four dependency KOs, and returning only R as an exact decimal string. Dependency errors propagate to the caller.",
+      "implementedBy": {
+        "@id": "index.js",
+        "@type": [
+          "Implementation",
+          "JavaScript"
+        ]
+      },
+      "koio:hasDocumentation": {
+        "@id": "LIBRARY_SERVICE_SPECIFICATION.md",
+        "@type": [
+          "InformationArtifact",
+          "schema:TechArticle"
+        ],
+        "schema:name": "Library Service Specification: Retailer Profit Assembly"
+      }
     },
-    "koio:hasDocumentation": {
-      "@id": "SERVICE-SPECIFICATION.md",
-      "@type": [
-        "InformationArtifact",
-        "schema:TechArticle"
+    {
+      "@id": "Web_App_Service",
+      "@type": "koio:Service",
+      "schema:name": "Retailer profit web app",
+      "schema:description": "A browser form collects q, p, d, h, s, t, c, and r and exclusively invokes the existing calculateRetailerProfit library export. Vite bundles the web app, assembly, and four dependency KOs into one browser-compatible JavaScript file.",
+      "implementedBy": [
+        {
+          "@id": "web-app/index.html",
+          "@type": "Implementation"
+        },
+        {
+          "@id": "web-app/src/main.js",
+          "@type": [
+            "Implementation",
+            "JavaScript"
+          ]
+        }
       ],
-      "schema:name": "Service Specification: Retailer Profit"
+      "koio:hasDocumentation": [
+        {
+          "@id": "WEB_APP_SERVICE_SPECIFICATION.md",
+          "@type": [
+            "InformationArtifact",
+            "schema:TechArticle"
+          ],
+          "schema:name": "Web App Service Specification: Retailer Profit Assembly"
+        },
+        {
+          "@id": "web-app/README.md",
+          "@type": [
+            "InformationArtifact",
+            "schema:TechArticle"
+          ],
+          "schema:name": "Retailer profit web app setup and deployment"
+        }
+      ],
+      "koio:hasTest": [
+        {
+          "@id": "Web_App_Form_tests",
+          "@type": "koio:Test",
+          "schema:name": "Web app library delegation and form behavior tests",
+          "implementedBy": {
+            "@id": "web-app/checks/form.spec.js",
+            "@type": [
+              "Implementation",
+              "JavaScript"
+            ]
+          }
+        },
+        {
+          "@id": "Web_App_Build_tests",
+          "@type": "koio:Test",
+          "schema:name": "Single-script browser build and calculation tests",
+          "implementedBy": {
+            "@id": "web-app/checks/build.spec.js",
+            "@type": [
+              "Implementation",
+              "JavaScript"
+            ]
+          }
+        }
+      ]
     }
-  },
+  ],
   "koio:hasTest": {
     "@id": "Retailer_Profit_tests",
     "@type": "koio:Test",

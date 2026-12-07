@@ -1,6 +1,10 @@
 'use strict';
 
 const Big = require('big.js')();
+const merchandise = require('kae-1-ko-1');
+const shipping = require('kae-1-ko-2');
+const salesTax = require('kae-1-ko-3');
+const totalPayment = require('kae-1-ko-4');
 
 Big.strict = true;
 
@@ -21,32 +25,27 @@ function readDecimal(value, name) {
 
 function calculateRetailerProfit(inputs) {
   if (inputs === null || typeof inputs !== 'object' || Array.isArray(inputs)) {
-    throw new TypeError('Inputs must be an object containing P, T, q, c, s, and r.');
+    throw new TypeError('Inputs must be an object containing q, p, d, h, s, t, c, and r.');
   }
 
-  const { P, T, q, c, s, r } = inputs;
-  const payment = readDecimal(P, 'P');
-  const tax = readDecimal(T, 'T');
-  const quantity = readDecimal(q, 'q');
+  const { q, p, d, h, s, t, c, r } = inputs;
+  const { M } = merchandise.calculateDiscountedMerchandisePrice({ q, p, d });
+  const { H } = shipping.calculateShippingCharge({ M, h, s });
+  const { T } = salesTax.calculateSalesTax({ M, t });
+  const { P } = totalPayment.calculateTotalCustomerPayment({ M, H, T });
+
   const unitCost = readDecimal(c, 'c');
-  const shippingCost = readDecimal(s, 's');
   const feeRate = readDecimal(r, 'r');
-
-  if (
-    quantity.lt('0') ||
-    !quantity.eq(quantity.round(0)) ||
-    (typeof q === 'number' && !Number.isSafeInteger(q))
-  ) {
-    throw new RangeError('q must be a nonnegative integer; use a string for integers beyond the safe number range.');
-  }
-  for (const [name, value] of [
-    ['P', payment], ['T', tax], ['c', unitCost], ['s', shippingCost], ['r', feeRate]
-  ]) {
+  for (const [name, value] of [['c', unitCost], ['r', feeRate]]) {
     if (value.lt('0')) {
       throw new RangeError(`${name} must be nonnegative.`);
     }
   }
 
+  const payment = new Big(P);
+  const tax = new Big(T);
+  const quantity = new Big(String(q));
+  const shippingCost = new Big(String(s));
   const profit = payment.minus(tax).minus(quantity.times(unitCost))
     .minus(shippingCost).minus(feeRate.times(payment));
   const [whole, fraction = ''] = profit.toFixed().split('.');
