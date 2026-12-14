@@ -4,6 +4,8 @@ This example calculates profit before overhead for a retail order. It shows how
 one Knowledge Object, the **Assembly** (KAE-1-KO-5), calls four others and uses
 their results in a final calculation.
 
+**[View the Knowledge Assembly information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/)**
+
 ## Quick start
 
 With Node.js 22 or newer, run these commands from the cloned repository root.
@@ -58,5 +60,4 @@ tests and standalone builds.
 ## Explore the Assembly
 
 - [Documentation](docs/README.md) covers specifications, packaging and metadata.
-- [Information page](index.html) shows the Assembly and its services. Open the local file in a browser.
 - [KO metadata](ko-metadata.json) describes the Assembly and identifies its four dependencies.

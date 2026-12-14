@@ -1,5 +1,7 @@
 # Sales Tax
 
+**[View the Knowledge Object information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/packages/sales-tax/)**
+
 **Identifier:** KAE-1-KO-3  
 **Specification version:** 1.0  
 **Package version:** 1.0.0

@@ -1,5 +1,7 @@
 # Shipping Charge to Customer
 
+**[View the Knowledge Object information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/packages/shipping-charge-to-customer/)**
+
 **Identifier:** KAE-1-KO-2  
 **Specification version:** 1.0  
 **Package version:** 1.0.0

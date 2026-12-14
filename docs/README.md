@@ -17,7 +17,7 @@ folders.
 
 ## Metadata
 
-Open the [Assembly information page](../index.html) locally in a browser to explore the Knowledge Objects and services.
+Open the [Assembly information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/) to explore the Knowledge Objects and services.
 
 [ko-metadata.json](../ko-metadata.json), [codemeta.json](../metadata/codemeta.json), and
 [domain-metadata.json](../metadata/domain-metadata.json) describe the knowledge assembly,

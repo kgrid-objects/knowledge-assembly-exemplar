@@ -1,5 +1,7 @@
 # Total Customer Payment
 
+**[View the Knowledge Object information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/packages/total-customer-payment/)**
+
 **Identifier:** KAE-1-KO-4  
 **Specification version:** 1.0  
 **Package version:** 1.0.0
