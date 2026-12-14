@@ -59,6 +59,7 @@
         "JavaScript"
       ]
     },
+    "dependsOn":["Discounted_Merchandise_Price"], 
     "koio:hasDocumentation": {
       "@id": "SERVICE-SPECIFICATION.md",
       "@type": [

@@ -1,10 +1,10 @@
-# Web App Service Specification: Retailer Profit Assembly
+# Web Interface Service Specification: Retailer Profit Assembly
 
 **Knowledge assembly:** KAE-1-KO-5  
 **Specification version:** 1.0  
 **Library package:** `kae-1-ko-5`  
 **Package version:** 1.0.0  
-**Status:** Implemented in [web-app/](web-app/README.md)
+**Status:** Implemented in [web-interface/](web-interface/README.md)
 
 ## 1. Purpose and Service Interface
 
@@ -99,8 +99,8 @@ user can correct them.
 
 Use a bundler such as [Vite](https://vite.dev/) to build the web app and library
 into a single browser-compatible JavaScript file. The
-[Vite configuration](web-app/vite.config.js) disables JavaScript code splitting.
-See the [web app README](web-app/README.md) for build and deployment commands.
+[Vite configuration](web-interface/vite.config.js) disables JavaScript code splitting.
+See the [web app README](web-interface/README.md) for build and deployment commands.
 
 The production build shall:
 
@@ -177,5 +177,5 @@ not change the library API, formulas, or decimal behavior. Authentication,
 payment collection, persistent storage, tax-rate lookup, overhead,
 currency conversion, and jurisdiction-specific rounding are excluded.
 The implementation, build configuration, and tests are maintained in the
-assembly's [web-app package](web-app/README.md), separately from the library
+assembly's [web-interface package](web-interface/README.md), separately from the library
 service.

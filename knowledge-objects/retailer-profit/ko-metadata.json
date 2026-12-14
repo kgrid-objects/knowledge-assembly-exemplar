@@ -72,6 +72,7 @@
           "JavaScript"
         ]
       },
+      "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
       "koio:hasDocumentation": {
         "@id": "LIBRARY_SERVICE_SPECIFICATION.md",
         "@type": [
@@ -82,23 +83,20 @@
       }
     },
     {
-      "@id": "Web_App_Service",
+      "@id": "Web_Interface_Service",
       "@type": "koio:Service",
-      "schema:name": "Retailer profit web app",
-      "schema:description": "A browser form collects q, p, d, h, s, t, c, and r and exclusively invokes the existing calculateRetailerProfit library export. Vite bundles the web app, assembly, and four dependency KOs into one browser-compatible JavaScript file.",
+      "schema:name": "Retailer profit web interface",
+      "schema:description": "A browser form collects q, p, d, h, s, t, c, and r and exclusively invokes the existing calculateRetailerProfit library export. Vite bundles the web interface, assembly, and four dependency KOs into one browser-compatible JavaScript file.",
       "implementedBy": [
         {
-          "@id": "web-app/index.html",
-          "@type": "Implementation"
-        },
-        {
-          "@id": "web-app/src/main.js",
-          "@type": [
+          "@id": "web-interface",
+          "@type": [ 
             "Implementation",
             "JavaScript"
           ]
         }
       ],
+      "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
       "koio:hasDocumentation": [
         {
           "@id": "WEB_APP_SERVICE_SPECIFICATION.md",
@@ -109,7 +107,7 @@
           "schema:name": "Web App Service Specification: Retailer Profit Assembly"
         },
         {
-          "@id": "web-app/README.md",
+          "@id": "web-interface/README.md",
           "@type": [
             "InformationArtifact",
             "schema:TechArticle"
@@ -123,7 +121,7 @@
           "@type": "koio:Test",
           "schema:name": "Web app library delegation and form behavior tests",
           "implementedBy": {
-            "@id": "web-app/checks/form.spec.js",
+            "@id": "web-interface/checks/form.spec.js",
             "@type": [
               "Implementation",
               "JavaScript"
@@ -135,7 +133,7 @@
           "@type": "koio:Test",
           "schema:name": "Single-script browser build and calculation tests",
           "implementedBy": {
-            "@id": "web-app/checks/build.spec.js",
+            "@id": "web-interface/checks/build.spec.js",
             "@type": [
               "Implementation",
               "JavaScript"

@@ -11,9 +11,9 @@ See the [computational specification](SPECIFICATION.md),
 [library service specification](LIBRARY_SERVICE_SPECIFICATION.md), and
 [web app service specification](WEB_APP_SERVICE_SPECIFICATION.md).
 
-## Web App Service
+## Web interface Service
 
-The [web app](web-app/README.md) is a separate npm package inside this assembly.
+The [web app](web-interface/README.md) is a separate npm package inside this assembly.
 It collects the eight lowercase inputs and exclusively calls the existing
 `calculateRetailerProfit` export. Vite bundles the web UI, assembly, and all
 four dependency KOs into one browser-compatible JavaScript file.
@@ -21,14 +21,14 @@ four dependency KOs into one browser-compatible JavaScript file.
 After installing the assembly dependencies below:
 
 ```powershell
-Set-Location web-app
+cd web-interface
 npm ci
 npm test
 npm run build
 npm run preview
 ```
 
-See the [web app README](web-app/README.md) for runtime requirements, development,
+See the [web interface README](web-interface/README.md) for runtime requirements, development,
 and static deployment instructions.
 
 ## Setup

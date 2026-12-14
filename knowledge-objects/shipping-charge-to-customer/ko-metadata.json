@@ -49,6 +49,7 @@
         "JavaScript"
       ]
     },
+    "dependsOn":["Shipping_Charge"],
     "koio:hasDocumentation": {
       "@id": "SERVICE-SPECIFICATION.md",
       "@type": [

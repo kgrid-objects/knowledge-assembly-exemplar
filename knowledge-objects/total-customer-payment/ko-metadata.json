@@ -49,6 +49,7 @@
         "JavaScript"
       ]
     },
+    "dependsOn":["Total_Customer_Payment"],
     "koio:hasDocumentation": {
       "@id": "SERVICE-SPECIFICATION.md",
       "@type": [

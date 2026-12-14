@@ -15,7 +15,7 @@ From the assembly folder, install its dependencies first:
 
 ```powershell
 npm ci
-Set-Location web-app
+cd web-interface
 npm ci
 ```
 

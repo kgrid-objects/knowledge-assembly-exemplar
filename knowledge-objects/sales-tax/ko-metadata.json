@@ -49,6 +49,7 @@
         "JavaScript"
       ]
     },
+    "dependsOn":["Sales_Tax"],
     "koio:hasDocumentation": {
       "@id": "SERVICE-SPECIFICATION.md",
       "@type": [
