@@ -1,0 +1,189 @@
+{
+  "@context": [
+    "https://kgrid.org/koio/2.1/context.jsonld",
+    {
+      "pav": "http://purl.org/pav/",
+      "codemeta": "https://w3id.org/codemeta/terms/"
+    }
+  ],
+  "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar",
+  "@type": "koio:KnowledgeAssembly",
+  "koio:KOIOVersion": "2.1",
+  "schema:identifier": "KAE-1-KO-5",
+  "schema:name": "Retailer Profit Assembly",
+  "schema:description": "Assembles four dependency knowledge objects to compute retailer profit before overhead from external lowercase inputs.",
+  "schema:version": "1.0.0",
+  "pav:version": "1.0.0",
+  "koio:hasKnowledge": [
+    {
+      "@id": "Retailer_Profit_Knowledge_Set",
+      "@type": "koio:KnowledgeSet",
+      "schema:name": "Retailer profit dependency knowledge set",
+      "schema:description": "The four knowledge objects used to compute discounted merchandise price M, shipping charge H, sales tax T, and total customer payment P.",
+      "koio:hasKnowledgeObject": [
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/packages/discounted-merchandise-price"
+        },
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/packages/shipping-charge-to-customer"
+        },
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/packages/sales-tax"
+        },
+        {
+          "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar/tree/main/packages/total-customer-payment"
+        }
+      ]
+    },
+    {
+      "@id": "Retailer_Profit",
+      "@type": "koio:Knowledge",
+      "schema:name": "Retailer profit calculation",
+      "schema:description": "R = P - T - q * c - s - r * P. The assembly implements this formula using P and T computed by the dependency knowledge objects. Arithmetic is exact without rounding. R can be negative.",
+      "schema:version": "1.0",
+      "implementedBy": {
+        "@id": "index.js",
+        "@type": [
+          "Implementation",
+          "Function",
+          "JavaScript"
+        ]
+      },
+      "koio:hasDocumentation": {
+        "@id": "SPECIFICATION.md",
+        "@type": [
+          "InformationArtifact",
+          "schema:TechArticle"
+        ],
+        "schema:name": "Computational Knowledge Specification: Retailer Profit Assembly"
+      }
+    }
+  ],
+  "koio:hasService": [
+    {
+      "@id": "Library_Service",
+      "@type": "koio:Service",
+      "schema:name": "calculateRetailerProfit",
+      "schema:description": "Synchronous assembly accepting q, p, d, h, s, t, c, and r, invoking four dependency KOs, and returning only R as an exact decimal string. Dependency errors propagate to the caller.",
+      "implementedBy": {
+        "@id": "index.js",
+        "@type": [
+          "Implementation",
+          "JavaScript"
+        ]
+      },
+      "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
+      "koio:hasDocumentation": {
+        "@id": "LIBRARY_SERVICE_SPECIFICATION.md",
+        "@type": [
+          "InformationArtifact",
+          "schema:TechArticle"
+        ],
+        "schema:name": "Library Service Specification: Retailer Profit Assembly"
+      }
+    },
+    {
+      "@id": "Web_Interface_Service",
+      "@type": "koio:Service",
+      "schema:name": "Retailer profit web interface",
+      "schema:description": "A browser form collects q, p, d, h, s, t, c, and r and exclusively invokes the existing calculateRetailerProfit library export. Vite bundles the web interface, assembly, and four dependency KOs into one browser-compatible JavaScript file.",
+      "implementedBy": [
+        {
+          "@id": "web-interface",
+          "@type": [ 
+            "Implementation",
+            "JavaScript"
+          ]
+        }
+      ],
+      "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
+      "koio:hasDocumentation": [
+        {
+          "@id": "WEB_INTERFACE_SERVICE_SPECIFICATION.md",
+          "@type": [
+            "InformationArtifact",
+            "schema:TechArticle"
+          ],
+          "schema:name": "Web Interface Service Specification: Retailer Profit Assembly"
+        },
+        {
+          "@id": "web-interface/README.md",
+          "@type": [
+            "InformationArtifact",
+            "schema:TechArticle"
+          ],
+          "schema:name": "Retailer profit web interface setup and deployment"
+        }
+      ],
+      "koio:hasTest": [
+        {
+          "@id": "Web_Interface_Form_tests",
+          "@type": "koio:Test",
+          "schema:name": "Web interface library delegation and form behavior tests",
+          "implementedBy": {
+            "@id": "web-interface/checks/form.spec.js",
+            "@type": [
+              "Implementation",
+              "JavaScript"
+            ]
+          }
+        },
+        {
+          "@id": "Web_Interface_Build_tests",
+          "@type": "koio:Test",
+          "schema:name": "Single-script browser build and calculation tests",
+          "implementedBy": {
+            "@id": "web-interface/checks/build.spec.js",
+            "@type": [
+              "Implementation",
+              "JavaScript"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "koio:hasTest": {
+    "@id": "Retailer_Profit_tests",
+    "@type": "koio:Test",
+    "schema:name": "Retailer profit tests",
+    "implementedBy": {
+      "@id": "test/index.test.js",
+      "@type": [
+        "Implementation",
+        "JavaScript"
+      ]
+    }
+  },
+  "koio:hasDocumentation": [
+    {
+      "@id": "README.md",
+      "@type": [
+        "koio:InformationArtifact",
+        "codemeta:documentation"
+      ],
+      "schema:name": "Retailer Profit package documentation",
+      "schema:encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "domain-metadata.json",
+      "@type": "koio:InformationArtifact",
+      "schema:name": "Domain Metadata",
+      "schema:encodingFormat": "application/ld+json",
+      "schema:additionalType": "metadata",
+      "schema:about": {
+        "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar"
+      }
+    },
+    {
+      "@id": "codemeta.json",
+      "@type": "koio:InformationArtifact",
+      "schema:name": "Codemeta Metadata",
+      "schema:encodingFormat": "application/ld+json",
+      "schema:additionalType": "metadata",
+      "schema:about": {
+        "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar"
+      }
+    }
+  ]
+}
