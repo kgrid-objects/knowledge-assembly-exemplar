@@ -1,4 +1,4 @@
-# Retailer Profit Web App
+# Retailer Profit Web Interface
 
 The browser service for the retailer profit knowledge assembly. Its only
 calculation entry point is `calculateRetailerProfit` from the `kae-1-ko-5`
@@ -19,7 +19,7 @@ cd web-interface
 npm ci
 ```
 
-The web app is its own npm package inside the assembly. It declares
+The web interface is its own npm package inside the assembly. It declares
 `kae-1-ko-5` as a local `file:..` dependency; `.npmrc` installs a copy, including
 the assembly's bundled KOs. After changing the assembly or its KO dependencies,
 refresh the assembly's dependencies and rerun `npm ci` here.
@@ -83,5 +83,5 @@ by the built script without Node.js globals. The standalone build is also
 checked to contain only one HTML file with inline JavaScript and CSS, and to
 produce the same exact results.
 
-See the [web app service specification](../WEB_INTERFACE_SERVICE_SPECIFICATION.md)
+See the [web interface service specification](../WEB_INTERFACE_SERVICE_SPECIFICATION.md)
 for the complete contract and acceptance cases.

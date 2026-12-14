@@ -9,21 +9,21 @@
 ## 1. Purpose and Service Interface
 
 Provide a browser-based form for calculating retailer profit before overhead.
-The web app shall collect the eight external inputs from the user and invoke
+The web interface shall collect the eight external inputs from the user and invoke
 `calculateRetailerProfit` from the assembly's existing
 [library service](LIBRARY_SERVICE_SPECIFICATION.md).
 
-The web app shall have its own npm package declaring `kae-1-ko-5` as a runtime
+The web interface shall have its own npm package declaring `kae-1-ko-5` as a runtime
 dependency. Its exclusive calculation entry point shall be the
 `calculateRetailerProfit` function implemented in the assembly's existing
 [index.js](index.js) and exported through that package's main entry point.
 It shall not introduce a separate or copied implementation of that function,
 directly invoke the four dependency KOs, or perform profit calculations in UI
-code. The web app is responsible only for gathering inputs, calling the
+code. The web interface is responsible only for gathering inputs, calling the
 existing function, and presenting results or errors.
 
 The [computational specification](SPECIFICATION.md) remains authoritative.
-The web app shall not reimplement any assembly or dependency KO formula.
+The web interface shall not reimplement any assembly or dependency KO formula.
 Calculations shall run in the browser, without a calculation API or Node.js
 runtime on the user's device.
 
@@ -85,7 +85,7 @@ Use the library's validation as the authoritative calculation boundary:
   produce `RangeError`.
 - Dependency errors propagate through the library.
 
-The web app shall handle calculation exceptions at the UI boundary and display
+The web interface shall handle calculation exceptions at the UI boundary and display
 a visible error message, associating it with a field when identifiable. It
 shall not display a fallback profit, suppress errors, or rely solely on console
 logging. Unexpected failures shall show a clear calculation-failed message and
@@ -97,18 +97,18 @@ user can correct them.
 
 ## 5. Browser Bundling and Delivery
 
-Use a bundler such as [Vite](https://vite.dev/) to build the web app and library
+Use a bundler such as [Vite](https://vite.dev/) to build the web interface and library
 into a single browser-compatible JavaScript file. The
 [Vite configuration](web-interface/vite.config.js) disables JavaScript code splitting.
-See the [web app README](web-interface/README.md) for build and deployment commands.
+See the [web interface README](web-interface/README.md) for build and deployment commands.
 
 The production build shall:
 
-- Include the web app logic, the assembly's `calculateRetailerProfit` function,
+- Include the web interface logic, the assembly's `calculateRetailerProfit` function,
   all four dependency KO packages (`kae-1-ko-1` through `kae-1-ko-4`), and
   their required runtime dependencies, including `big.js`.
 - Resolve the assembly through its package interface and declared dependencies,
-  rather than copying formulas or dependency source into the web app.
+  rather than copying formulas or dependency source into the web interface.
 - Bundle the existing `index.js` implementation through that package entry
   point. Bundler transformations for browser compatibility shall preserve its
   behavior; no browser-specific replacement calculation function is permitted.
@@ -142,10 +142,10 @@ existing assembly function and preserve the standard service's behavior.
 
 ## 6. Acceptance Criteria
 
-- Verify that the web app imports `calculateRetailerProfit` from `kae-1-ko-5`
+- Verify that the web interface imports `calculateRetailerProfit` from `kae-1-ko-5`
   and that this resolves to the assembly's existing `index.js`. Submission
   tests shall verify that collected inputs are passed to that function and its
-  returned `R` is displayed unchanged. The web app shall contain no duplicate
+  returned `R` is displayed unchanged. The web interface shall contain no duplicate
   calculation implementation or direct calls to the four dependency KOs.
 - With `q = '4'`, `p = '25.00'`, `d = '0.10'`, `h = '100.00'`,
   `s = '5.00'`, `t = '0.06'`, `c = '15.00'`, and `r = '0.03'`, display

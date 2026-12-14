@@ -56,7 +56,7 @@ The assembly calls
 
 ## Web interface
 
-The [web app](web-interface/README.md) is a separate npm package inside this assembly.
+The [web interface](web-interface/README.md) is a separate npm package inside this assembly.
 It collects the eight lowercase inputs and exclusively calls the existing
 `calculateRetailerProfit` export. Vite bundles the web UI, assembly, and all
 four dependency KOs into one browser-compatible JavaScript file.
