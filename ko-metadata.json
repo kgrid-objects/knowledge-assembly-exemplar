@@ -50,7 +50,7 @@
         ]
       },
       "koio:hasDocumentation": {
-        "@id": "SPECIFICATION.md",
+        "@id": "docs/SPECIFICATION.md",
         "@type": [
           "InformationArtifact",
           "schema:TechArticle"
@@ -74,7 +74,7 @@
       },
       "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
       "koio:hasDocumentation": {
-        "@id": "LIBRARY_SERVICE_SPECIFICATION.md",
+        "@id": "docs/LIBRARY_SERVICE_SPECIFICATION.md",
         "@type": [
           "InformationArtifact",
           "schema:TechArticle"
@@ -99,7 +99,7 @@
       "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
       "koio:hasDocumentation": [
         {
-          "@id": "WEB_INTERFACE_SERVICE_SPECIFICATION.md",
+          "@id": "docs/WEB_INTERFACE_SERVICE_SPECIFICATION.md",
           "@type": [
             "InformationArtifact",
             "schema:TechArticle"
@@ -166,7 +166,7 @@
       "schema:encodingFormat": "text/markdown"
     },
     {
-      "@id": "domain-metadata.json",
+      "@id": "metadata/domain-metadata.json",
       "@type": "koio:InformationArtifact",
       "schema:name": "Domain Metadata",
       "schema:encodingFormat": "application/ld+json",
@@ -176,7 +176,7 @@
       }
     },
     {
-      "@id": "codemeta.json",
+      "@id": "metadata/codemeta.json",
       "@type": "koio:InformationArtifact",
       "schema:name": "Codemeta Metadata",
       "schema:encodingFormat": "application/ld+json",

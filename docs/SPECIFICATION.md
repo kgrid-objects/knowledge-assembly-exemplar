@@ -16,10 +16,10 @@ The assembly shall invoke these dependencies with the indicated inputs:
 
 | Step | Dependency | Inputs | Output | Computation |
 | --- | --- | --- | --- | --- |
-| 1 | [KAE-1-KO-1: Discounted Merchandise Price](packages/discounted-merchandise-price/SPECIFICATION.md) | q, p, d | M | M = q × p × (1 − d) |
-| 2 | [KAE-1-KO-2: Shipping Charge to Customer](packages/shipping-charge-to-customer/SPECIFICATION.md) | M, h, s | H | H = 0 if M ≥ h; otherwise H = s |
-| 3 | [KAE-1-KO-3: Sales Tax](packages/sales-tax/SPECIFICATION.md) | M, t | T | T = M × t |
-| 4 | [KAE-1-KO-4: Total Customer Payment](packages/total-customer-payment/SPECIFICATION.md) | M, H, T | P | P = M + H + T |
+| 1 | [KAE-1-KO-1: Discounted Merchandise Price](../packages/discounted-merchandise-price/docs/SPECIFICATION.md) | q, p, d | M | M = q × p × (1 − d) |
+| 2 | [KAE-1-KO-2: Shipping Charge to Customer](../packages/shipping-charge-to-customer/docs/SPECIFICATION.md) | M, h, s | H | H = 0 if M ≥ h; otherwise H = s |
+| 3 | [KAE-1-KO-3: Sales Tax](../packages/sales-tax/docs/SPECIFICATION.md) | M, t | T | T = M × t |
+| 4 | [KAE-1-KO-4: Total Customer Payment](../packages/total-customer-payment/docs/SPECIFICATION.md) | M, H, T | P | P = M + H + T |
 
 After computing P and T, the assembly calculates:
 

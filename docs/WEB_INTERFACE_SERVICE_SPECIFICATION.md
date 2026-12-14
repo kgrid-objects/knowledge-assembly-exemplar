@@ -4,7 +4,7 @@
 **Specification version:** 1.0  
 **Library package:** `kae-1-ko-5`  
 **Package version:** 1.0.0  
-**Status:** Implemented in [web-interface/](web-interface/README.md)
+**Status:** Implemented in [web-interface/](../web-interface/README.md)
 
 ## 1. Purpose and Service Interface
 
@@ -16,7 +16,7 @@ The web interface shall collect the eight external inputs from the user and invo
 The web interface shall have its own npm package declaring `kae-1-ko-5` as a runtime
 dependency. Its exclusive calculation entry point shall be the
 `calculateRetailerProfit` function implemented in the assembly's existing
-[index.js](index.js) and exported through that package's main entry point.
+[index.js](../index.js) and exported through that package's main entry point.
 It shall not introduce a separate or copied implementation of that function,
 directly invoke the four dependency KOs, or perform profit calculations in UI
 code. The web interface is responsible only for gathering inputs, calling the
@@ -99,8 +99,8 @@ user can correct them.
 
 Use a bundler such as [Vite](https://vite.dev/) to build the web interface and library
 into a single browser-compatible JavaScript file. The
-[Vite configuration](web-interface/vite.config.js) disables JavaScript code splitting.
-See the [web interface README](web-interface/README.md) for build and deployment commands.
+[Vite configuration](../web-interface/vite.config.js) disables JavaScript code splitting.
+See the [web interface README](../web-interface/README.md) for build and deployment commands.
 
 The production build shall:
 
@@ -162,8 +162,8 @@ existing assembly function and preserve the standard service's behavior.
 - Correcting an invalid input allows a successful recalculation.
 - A production build emits exactly one runtime JavaScript file and works when
   served independently of the source tree and npm installation. Verify the
-  reference results in that built app, not only in a development server.
-- After loading the production app, submitting the form causes no network
+  reference results in the production build of the web interface as well as on the development server.
+- Once the production web interface loads, submitting the form causes no network
   requests. Labels, submission, results, and errors are keyboard- and
   assistive-technology accessible.
 - The standalone build contains exactly one HTML file, and the reference
@@ -177,5 +177,5 @@ not change the library API, formulas, or decimal behavior. Authentication,
 payment collection, persistent storage, tax-rate lookup, overhead,
 currency conversion, and jurisdiction-specific rounding are excluded.
 The implementation, build configuration, and tests are maintained in the
-assembly's [web-interface package](web-interface/README.md), separately from the library
+assembly's [web-interface package](../web-interface/README.md), separately from the library
 service.

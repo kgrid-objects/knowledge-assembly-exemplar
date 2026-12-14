@@ -5,8 +5,8 @@
 **Package version:** 1.0.0
 
 Computes `H = 0` when `M >= h`, otherwise `H = s`.
-See the [computational specification](SPECIFICATION.md) and
-[service specification](SERVICE-SPECIFICATION.md).
+See the [computational specification](docs/SPECIFICATION.md) and
+[service specification](docs/SERVICE-SPECIFICATION.md).
 
 ## Setup
 
@@ -57,7 +57,7 @@ outside this object's scope.
 
 ## Metadata
 
-[ko-metadata.json](ko-metadata.json), [codemeta.json](codemeta.json), and
-[domain-metadata.json](domain-metadata.json) describe the knowledge object,
+[ko-metadata.json](ko-metadata.json), [codemeta.json](metadata/codemeta.json), and
+[domain-metadata.json](metadata/domain-metadata.json) describe the knowledge object,
 software, and domain metadata, respectively. The domain metadata is currently
 an empty placeholder.

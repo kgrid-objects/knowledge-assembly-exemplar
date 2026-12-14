@@ -4,9 +4,9 @@
 **Specification version:** 1.0  
 **Package version:** 1.0.0
 
-See the [computational knowledge specification](SPECIFICATION.md).
+See the [computational knowledge specification](docs/SPECIFICATION.md).
 For dependency installation, imports, and the calling contract, see the
-[service specification](SERVICE-SPECIFICATION.md).
+[service specification](docs/SERVICE-SPECIFICATION.md).
 
 Computes `M = q * p * (1 - d)`, excluding shipping charges, taxes, and fees.
 

@@ -1,1 +1,6 @@
 node_modules/
+
+# Generated distributions are maintained in separate repositories.
+dist/
+dist-standalone/
+*.tgz

@@ -1,6 +1,6 @@
 # Retailer Profit Web Interface
 
-The browser service for the retailer profit knowledge assembly. Its only
+This web interface is a service of the Retailer Profit Knowledge Assembly. Its only
 calculation entry point is `calculateRetailerProfit` from the `kae-1-ko-5`
 dependency, implemented in the assembly's existing [index.js](../index.js).
 The UI does not implement formulas or call the four dependency KOs directly.
@@ -63,7 +63,7 @@ npm run build:standalone
 ```
 
 This creates `dist-standalone/index.html`, a single distributable file containing
-the app, CSS, and bundled JavaScript. Share or download that file and double-click
+the web interface, CSS, and bundled JavaScript. Share or download that file and double-click
 it to open it directly in a modern Chrome, Edge, Firefox, or Safari browser with
 JavaScript enabled. No server, npm installation, companion assets, or internet
 connection is required. The existing assembly function and KO calculations are
@@ -83,5 +83,5 @@ by the built script without Node.js globals. The standalone build is also
 checked to contain only one HTML file with inline JavaScript and CSS, and to
 produce the same exact results.
 
-See the [web interface service specification](../WEB_INTERFACE_SERVICE_SPECIFICATION.md)
+See the [web interface service specification](../docs/WEB_INTERFACE_SERVICE_SPECIFICATION.md)
 for the complete contract and acceptance cases.

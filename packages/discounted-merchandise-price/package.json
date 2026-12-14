@@ -7,9 +7,12 @@
   "files": [
     "index.js",
     "README.md",
-    "SPECIFICATION.md",
-    "SERVICE-SPECIFICATION.md",
-    "metadata.json",
+    "index.html",
+    "docs/SPECIFICATION.md",
+    "docs/SERVICE-SPECIFICATION.md",
+    "ko-metadata.json",
+    "metadata/codemeta.json",
+    "metadata/domain-metadata.json",
     "test/"
   ],
   "scripts": {
