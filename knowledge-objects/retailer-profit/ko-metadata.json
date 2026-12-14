@@ -99,12 +99,12 @@
       "dependsOn":["Retailer_Profit","Retailer_Profit_Knowledge_Set"], 
       "koio:hasDocumentation": [
         {
-          "@id": "WEB_APP_SERVICE_SPECIFICATION.md",
+          "@id": "WEB_INTERFACE_SERVICE_SPECIFICATION.md",
           "@type": [
             "InformationArtifact",
             "schema:TechArticle"
           ],
-          "schema:name": "Web App Service Specification: Retailer Profit Assembly"
+          "schema:name": "Web Interface Service Specification: Retailer Profit Assembly"
         },
         {
           "@id": "web-interface/README.md",
@@ -112,14 +112,14 @@
             "InformationArtifact",
             "schema:TechArticle"
           ],
-          "schema:name": "Retailer profit web app setup and deployment"
+          "schema:name": "Retailer profit web interface setup and deployment"
         }
       ],
       "koio:hasTest": [
         {
-          "@id": "Web_App_Form_tests",
+          "@id": "Web_Interface_Form_tests",
           "@type": "koio:Test",
-          "schema:name": "Web app library delegation and form behavior tests",
+          "schema:name": "Web interface library delegation and form behavior tests",
           "implementedBy": {
             "@id": "web-interface/checks/form.spec.js",
             "@type": [
@@ -129,7 +129,7 @@
           }
         },
         {
-          "@id": "Web_App_Build_tests",
+          "@id": "Web_Interface_Build_tests",
           "@type": "koio:Test",
           "schema:name": "Single-script browser build and calculation tests",
           "implementedBy": {
