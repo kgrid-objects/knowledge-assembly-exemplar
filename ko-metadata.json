@@ -166,6 +166,16 @@
       "schema:encodingFormat": "text/markdown"
     },
     {
+      "@id": "docs/retailer_profit_colab.ipynb",
+      "@type": [
+        "InformationArtifact",
+        "Jupyter Notebook",
+        "Google Colab Notebook"
+      ],
+      "dc:title": "Retailer Profit KA Google Colab Jupyter Notebook Demo",
+      "dc:description": "A Colab notebook that clones the repository and runs the retailer profit KA interactively."
+    },
+    {
       "@id": "metadata/domain-metadata.json",
       "@type": "koio:InformationArtifact",
       "schema:name": "Domain Metadata",
