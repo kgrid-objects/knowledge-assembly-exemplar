@@ -59,7 +59,7 @@ outside this object's scope.
 
 ## Metadata
 
-[ko-metadata.json](ko-metadata.json), [codemeta.json](metadata/codemeta.json), and
+[ko-metadata.json](ko-metadata.json), [codemeta-metadata.json](metadata/codemeta-metadata.json), and
 [domain-metadata.json](metadata/domain-metadata.json) describe the knowledge object,
 software, and domain metadata, respectively. The domain metadata is currently
 an empty placeholder.

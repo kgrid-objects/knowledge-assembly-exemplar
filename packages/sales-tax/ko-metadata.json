@@ -92,7 +92,7 @@
       }
     },
     {
-      "@id": "metadata/codemeta.json",
+      "@id": "metadata/codemeta-metadata.json",
       "@type": "koio:InformationArtifact",
       "schema:name": "Codemeta Metadata",
       "schema:encodingFormat": "application/ld+json",

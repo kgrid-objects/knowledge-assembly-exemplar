@@ -163,6 +163,7 @@
         "codemeta:documentation"
       ],
       "schema:name": "Retailer Profit package documentation",
+      "schema:description": "Retailer Profit package documentation",
       "schema:encodingFormat": "text/markdown"
     },
     {
@@ -172,24 +173,26 @@
         "Jupyter Notebook",
         "Google Colab Notebook"
       ],
-      "dc:title": "Retailer Profit KA Google Colab Jupyter Notebook Demo",
-      "dc:description": "A Colab notebook that clones the repository and runs the retailer profit KA interactively."
+      "schema:name": "Retailer Profit KA Google Colab Jupyter Notebook Demo",
+      "schema:description": "A Colab notebook that clones the repository and runs the retailer profit KA interactively."
     },
     {
       "@id": "metadata/domain-metadata.json",
       "@type": "koio:InformationArtifact",
       "schema:name": "Domain Metadata",
       "schema:encodingFormat": "application/ld+json",
+      "schema:description": "Domain metadata for the knowledge assembly exemplar",
       "schema:additionalType": "metadata",
       "schema:about": {
         "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar"
       }
     },
     {
-      "@id": "metadata/codemeta.json",
+      "@id": "metadata/codemeta-metadata.json",
       "@type": "koio:InformationArtifact",
       "schema:name": "Codemeta Metadata",
       "schema:encodingFormat": "application/ld+json",
+      "schema:description": "Codemeta metadata for the knowledge assembly exemplar",
       "schema:additionalType": "metadata",
       "schema:about": {
         "@id": "https://github.com/kgrid-objects/knowledge-assembly-exemplar"

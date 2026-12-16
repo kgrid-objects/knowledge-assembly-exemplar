@@ -15,7 +15,7 @@
     "docs/LIBRARY_SERVICE_SPECIFICATION.md",
     "docs/WEB_INTERFACE_SERVICE_SPECIFICATION.md",
     "ko-metadata.json",
-    "metadata/codemeta.json",
+    "metadata/codemeta-metadata.json",
     "metadata/domain-metadata.json",
     "test/",
     "web-interface/index.html",
