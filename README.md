@@ -7,6 +7,7 @@ their results in a final calculation.
 **[View the Knowledge Assembly information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/)**
 
 Use the [Colab notebook](docs/retailer_profit_colab.ipynb) as an interactive documentation and an example of using the assembly.
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kgrid-objects/knowledge-assembly-exemplar/blob/main/docs/retailer_profit_colab.ipynb)
 
 ## Quick start
