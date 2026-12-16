@@ -5,6 +5,7 @@
 - [Library service specification](LIBRARY_SERVICE_SPECIFICATION.md)
 - [Web interface service specification](WEB_INTERFACE_SERVICE_SPECIFICATION.md)
 - [Web interface setup and deployment](../web-interface/README.md)
+- [Google Colab setup and calculation notebook](retailer_profit_colab.ipynb)
 
 ## Installing and packaging
 

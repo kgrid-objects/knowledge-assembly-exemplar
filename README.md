@@ -6,6 +6,11 @@ their results in a final calculation.
 
 **[View the Knowledge Assembly information page](https://kgrid-objects.github.io/knowledge-assembly-exemplar/)**
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kgrid-objects/knowledge-assembly-exemplar/blob/main/docs/retailer_profit_colab.ipynb)
+
+Use the [Colab notebook](docs/retailer_profit_colab.ipynb) to set up and run
+the assembly in a browser without installing Node.js locally.
+
 ## Quick start
 
 With Node.js 22 or newer, run these commands from the cloned repository root.
